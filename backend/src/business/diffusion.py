@@ -7,6 +7,7 @@ NEIGHBORS = 9
 
 class HealthyGraph:
     def __init__(self, reference):
+        self.raw_reference = np.asarray(reference, dtype=float)
         self.scaler = RobustScaler().fit(reference)
         self.reference = self.scaler.transform(reference)
         distances = cdist(self.reference, self.reference, metric="sqeuclidean")

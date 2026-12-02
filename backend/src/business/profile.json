@@ -163,6 +163,21 @@
         "key": "score",
         "min": 0,
         "max": 4
+      },
+      {
+        "sample_id": "SA-P01",
+        "key": "items",
+        "value": ["回电时间", "瞬时压降", "相对光量"]
+      },
+      {
+        "sample_id": "SA-P02",
+        "key": "items",
+        "value": ["瞬时压降", "相对光量"]
+      },
+      {
+        "sample_id": "SA-P04",
+        "key": "items",
+        "value": ["脉宽"]
       }
     ]
   }

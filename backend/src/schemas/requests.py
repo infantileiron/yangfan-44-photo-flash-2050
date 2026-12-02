@@ -30,3 +30,19 @@ class ReviewRequest(Request):
     decision: Decision
     samples: Annotated[list[Annotated[str, StringConstraints(min_length=1, max_length=120)]], Field(max_length=500)]
     note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=1000)]
+
+
+class Stations(Request):
+    recycle: int = Field(default=0, ge=0, le=99)
+    drop: int = Field(default=0, ge=0, le=99)
+    output: int = Field(default=0, ge=0, le=99)
+    pulse: int = Field(default=0, ge=0, le=99)
+
+
+class ShiftPlanRequest(Request):
+    name: Name
+    stations: Stations
+
+
+class BookingRequest(Request):
+    plan_id: Annotated[str, StringConstraints(min_length=36, max_length=36)]

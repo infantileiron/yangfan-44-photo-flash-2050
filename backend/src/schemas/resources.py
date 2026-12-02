@@ -37,3 +37,16 @@ def review_view(review):
 
 def audit_view(event):
     return {"actor": event.actor, "action": event.action, "subject": event.subject, "created_at": utc(event.created_at)}
+
+
+def plan_view(plan):
+    return {"id": plan.id, "name": plan.name, "stations": plan.stations,
+            "author": plan.author, "created_at": utc(plan.created_at)}
+
+
+def booking_view(booking):
+    return {"id": booking.id, "run_id": booking.run_id, "plan_id": booking.plan_id,
+            "sample_id": booking.sample_id, "pack": booking.pack, "channel": booking.channel,
+            "items": booking.items, "labels": booking.labels, "status": booking.status,
+            "author": booking.author, "created_at": utc(booking.created_at),
+            "accepted_by": booking.accepted_by, "accepted_at": utc(booking.accepted_at)}
